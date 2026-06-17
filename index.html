@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《戀愛戲劇學院》- 如果你的愛情發生在歐洲古典時代，你會是哪部經典劇作中的主角？探索你的戀愛性格，對應經典戲劇角色。">
+  <meta name="keywords" content="戀愛戲劇學院, 心理測驗, 戀愛性格, 角色配對, 歐洲古典, 童話繪本, 茱麗葉, 羅密歐, 哈姆雷特">
+  <meta property="og:title" content="《戀愛戲劇學院》古典戀愛性格測驗">
+  <meta property="og:description" content="如果你的愛情發生在歐洲古典時代，你會是哪部經典劇作中的主角？">
+  <meta property="og:type" content="website">
+  <title>戀愛戲劇學院 - 古典戀愛性格角色測驗</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- 羊皮紙與水彩特效背景 -->
+  <div class="background-container"></div>
+  <canvas id="particle-canvas"></canvas>
+
+
+
+  <!-- SVG 濾鏡定義區 -->
+  <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+    <filter id="paper-texture">
+      <!-- 生成不規則碎點噪點 -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+      <!-- 調節噪點透明度以符合古老紙張質感 -->
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0" result="coloredNoise" />
+      <!-- 與原圖混合 -->
+      <feBlend mode="multiply" in="SourceGraphic" in2="coloredNoise" />
+    </filter>
+  </svg>
+
+  <!-- 網頁主要內容容器 -->
+  <div id="app">
+
+    <!-- Page 1: 封面頁 -->
+    <section id="page-cover" class="page active">
+      <div class="book-wrapper">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+        
+        <div class="illustration-container">
+          <!-- 頂部裝飾：飛鳥與花冠 -->
+          <svg class="illustration-decor" viewBox="0 0 200 200" width="160" height="160">
+            <defs>
+              <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#bf953f" />
+                <stop offset="50%" stop-color="#fcf6ba" />
+                <stop offset="100%" stop-color="#aa771c" />
+              </linearGradient>
+            </defs>
+            <!-- 圓形常春藤花圈 -->
+            <circle cx="100" cy="100" r="75" fill="none" stroke="url(#gold-grad)" stroke-width="2" stroke-dasharray="6,4" />
+            <path d="M 45 60 C 50 40, 150 40, 155 60 C 170 90, 150 140, 100 165 C 50 140, 30 90, 45 60 Z" fill="none" stroke="#6D7D5B" stroke-width="2.5" />
+            <!-- 水彩感常春藤葉子與花 -->
+            <path d="M 60 45 Q 65 35 70 45 Q 75 55 65 55 Z" fill="#A8B89A" opacity="0.8"/>
+            <path d="M 140 45 Q 135 35 130 45 Q 125 55 135 55 Z" fill="#A8B89A" opacity="0.8"/>
+            <path d="M 38 85 Q 28 85 33 95 Q 43 100 43 90 Z" fill="#A8B89A" opacity="0.8"/>
+            <path d="M 162 85 Q 172 85 167 95 Q 157 100 157 90 Z" fill="#A8B89A" opacity="0.8"/>
+            <!-- 兩隻對飛的知更鳥 -->
+            <path d="M 75 90 C 70 85, 60 88, 55 95 C 60 96, 65 92, 70 95 C 65 100, 58 98, 52 102 C 58 105, 68 100, 72 96 Z" fill="#D7A7A0" />
+            <path d="M 125 90 C 130 85, 140 88, 145 95 C 140 96, 135 92, 130 95 C 135 100, 142 98, 148 102 C 142 105, 132 100, 128 96 Z" fill="#D7A7A0" />
+            <!-- 中央小兔子 -->
+            <path d="M 90 140 C 90 125, 93 118, 100 118 C 107 118, 110 125, 110 140 C 110 145, 107 150, 100 150 C 93 150, 90 145, 90 140 Z" fill="#E2C39B" />
+            <!-- 兔子耳朵 -->
+            <path d="M 94 118 C 91 108, 93 98, 96 98 C 99 98, 98 108, 96 118 Z" fill="#E2C39B" />
+            <path d="M 106 118 C 109 108, 107 98, 104 98 C 101 98, 102 108, 104 118 Z" fill="#E2C39B" />
+          </svg>
+        </div>
+
+        <h1 class="gold-title">戀愛戲劇學院</h1>
+        <p class="subtitle">「如果你的愛情發生在歐洲古典時代，你會是哪部經典劇作中的主角？」<br><br>在愛情的舞台上，每個人都正在演出屬於自己的經典劇目。</p>
+
+        <div class="illustration-container">
+          <!-- 城堡遠景插圖 -->
+          <svg viewBox="0 0 400 150" width="100%" height="100" style="max-width: 400px; opacity: 0.85;">
+            <!-- 遠山背景 -->
+            <path d="M 0 130 Q 80 80, 160 110 T 320 90 T 400 120 L 400 150 L 0 150 Z" fill="#C5D3C1" opacity="0.5" />
+            <path d="M 40 140 Q 150 70, 260 120 T 400 100 L 400 150 L 40 150 Z" fill="#A8B89A" opacity="0.6" />
+            <!-- 古堡輪廓 -->
+            <rect x="160" y="50" width="80" height="80" fill="#8C9B82" />
+            <polygon points="150,50 200,10 250,50" fill="#6D7D5B" />
+            <rect x="175" y="70" width="18" height="30" rx="9" fill="#F7F0E6" />
+            <rect x="207" y="70" width="18" height="30" rx="9" fill="#F7F0E6" />
+            <!-- 塔樓 -->
+            <rect x="120" y="30" width="30" height="100" fill="#7D8C73" />
+            <polygon points="115,30 135,0 155,30" fill="#596A4C" />
+            <rect x="250" y="30" width="30" height="100" fill="#7D8C73" />
+            <polygon points="245,30 265,0 285,30" fill="#596A4C" />
+            <!-- 樹木裝飾 -->
+            <path d="M 80 140 Q 90 110 100 140 Z M 95 145 Q 102 120 110 145 Z" fill="#4E5942" />
+            <path d="M 300 140 Q 310 115 320 140 Z M 315 145 Q 322 125 330 145 Z" fill="#4E5942" />
+          </svg>
+        </div>
+
+        <button class="btn-gold" id="btn-start-quiz">開始角色旅程</button>
+      </div>
+    </section>
+
+    <!-- Page 2: 性別角色選擇頁 -->
+    <section id="page-gender" class="page">
+      <div class="book-wrapper">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+
+        <h2 class="gold-title">選擇你的角色旅程</h2>
+        <p class="subtitle">不同的起點，將引導你步入不同的古典愛情篇章。</p>
+
+        <div class="gender-choices">
+          <!-- 女生卡片 -->
+          <div class="gender-card" data-gender="female">
+            <!-- 森林中的貴族少女圖案 -->
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#D7A7A0" stroke-width="2" />
+              <!-- 花框 -->
+              <path d="M 40 50 A 10 10 0 0 1 50 40 A 10 10 0 0 1 60 50" fill="none" stroke="#D7A7A0" stroke-width="1.5"/>
+              <path d="M 140 50 A 10 10 0 0 1 150 40 A 10 10 0 0 1 160 50" fill="none" stroke="#D7A7A0" stroke-width="1.5"/>
+              <!-- 貴族少女剪影/手繪風 -->
+              <path d="M 100 60 C 85 60, 80 75, 80 85 C 80 100, 90 105, 90 115 C 90 125, 75 135, 65 145 C 85 145, 115 145, 135 145 C 125 135, 110 125, 110 115 C 110 105, 120 100, 120 85 C 120 75, 115 60, 100 60 Z" fill="#D7A7A0" opacity="0.85" />
+              <!-- 玫瑰花飾 -->
+              <circle cx="100" cy="55" r="7" fill="#C53030" />
+              <circle cx="95" cy="57" r="5" fill="#D7A7A0" />
+              <circle cx="105" cy="57" r="5" fill="#D7A7A0" />
+            </svg>
+            <h3>女生版本</h3>
+            <p>森林中的貴族少女</p>
+          </div>
+
+          <!-- 男生卡片 -->
+          <div class="gender-card" data-gender="male">
+            <!-- 邊境巡邏騎士學徒圖案 -->
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#A8B89A" stroke-width="2" />
+              <!-- 盾牌與騎士頭盔剪影 -->
+              <path d="M 70 65 L 130 65 C 130 110, 100 140, 100 140 C 100 140, 70 110, 70 65 Z" fill="#A8B89A" opacity="0.85" />
+              <!-- 十字印記 -->
+              <path d="M 100 75 L 100 125 M 80 95 L 120 95" stroke="#F7F0E6" stroke-width="3" />
+              <!-- 橄欖枝裝飾 -->
+              <path d="M 50 140 Q 70 160 100 160 Q 130 160 150 140" fill="none" stroke="#6D7D5B" stroke-width="1.5" />
+            </svg>
+            <h3>男生版本</h3>
+            <p>荒野邊境的騎士學徒</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: 劇情序章 -->
+    <section id="page-prologue" class="page">
+      <div class="book-wrapper">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+
+        <h2 class="gold-title">劇情序章</h2>
+        <div class="prologue-paper">
+          <div class="prologue-text" id="prologue-content">
+            <!-- 動態插入女生/男生版序章 -->
+          </div>
+        </div>
+
+        <button class="btn-gold" id="btn-to-quiz">翻開下一頁</button>
+      </div>
+    </section>
+
+    <!-- Page 4~7: 測驗故事頁 (SPA動態切換測驗題目) -->
+    <section id="page-quiz" class="page">
+      <div class="book-wrapper">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+
+        <!-- 頂部進度條 -->
+        <div class="progress-container">
+          <div class="progress-bar" id="quiz-progress-bar"></div>
+        </div>
+        <div class="progress-text" id="quiz-progress-text">第 1 / 4 頁</div>
+
+        <!-- 動態問答容器 -->
+        <div class="questions-list" id="questions-list-container">
+          <!-- JavaScript 將在此渲染 4 題 -->
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 35px;">
+          <button class="btn-gold" id="btn-quiz-prev" style="margin: 0;">上一頁</button>
+          <button class="btn-gold" id="btn-quiz-next" style="margin: 0;">下一頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 8: 分析過渡頁 -->
+    <section id="page-transition" class="page">
+      <div class="book-wrapper" style="text-align: center;">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+
+        <div class="transition-animation-container">
+          <!-- 3D 翻書小動畫 -->
+          <div class="flipping-book">
+            <div class="paper-page"></div>
+            <div class="paper-page"></div>
+            <div class="paper-page"></div>
+            <div class="paper-page"></div>
+          </div>
+          
+          <h2 class="gold-title" style="font-size: 2rem;">正在調配你的愛情秘方</h2>
+          <p class="subtitle" style="margin-bottom: 20px;">翻閱命運的劇本，尋找在歷史星空下屬於你的那一幕……</p>
+          
+          <!-- 羽毛筆墨水特效 -->
+          <div class="writing-feather" id="writing-status">正在書寫結局...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 9: 測驗結果頁 -->
+    <section id="page-result" class="page">
+      <div class="book-wrapper">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+
+        <div class="result-header">
+          <h1 class="gold-title" style="font-size: 2.2rem; margin-bottom: 5px;">你的愛情劇本主角色</h1>
+          <p class="subtitle" style="margin-bottom: 15px;">— 經典時代的戀愛性格解答 —</p>
+        </div>
+
+        <div class="result-card-inner">
+          <div class="result-char-name" id="result-character-name">茱麗葉 (Juliet)</div>
+          <div class="result-play-title" id="result-play-title">《羅密歐與茱麗葉》</div>
+          
+          <div class="quote-block" id="result-quote">
+            「我的慷慨像海一樣無邊，我的愛也像海一樣深；我給你的越多，我自己也越富有，因為兩者都是沒有限制的。」
+          </div>
+
+          <div class="result-body-grid">
+            <!-- 左側：角色插畫與雷達圖 -->
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <div class="result-illustration-wrapper" id="result-illustration-svg">
+                <!-- 動態注入 SVG 角色插畫 -->
+              </div>
+              
+              <!-- 雷達圖 Canvas -->
+              <div class="radar-chart-container">
+                <canvas id="radar-canvas" width="250" height="250"></canvas>
+                <div style="font-size: 0.85rem; color: var(--forest-moss); margin-top: 8px; text-align: center; line-height: 1.5;">
+                  <strong>Passion</strong> 熱情 | <strong>Rationality</strong> 理性<br>
+                  <strong>Independence</strong> 獨立 | <strong>Devotion</strong> 投入
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側：性格詳細分析 -->
+            <div class="result-details">
+              <div class="detail-section">
+                <h4>戀愛性格描述</h4>
+                <p id="result-description">你是純粹與激情的化身。對你而言，愛情不是生活的一部分，而是生命的全部。一旦愛上，你便願意跨越家族的恩怨、命運的阻礙，燃燒自我去擁抱那一瞬間的真摯。</p>
+              </div>
+
+              <div class="detail-section">
+                <h4>劇作深入解析</h4>
+                <p id="result-personality">你的戀愛性格如同一首熱烈而悲壯的十四行詩。你擁有極高的熱情度與投入度，不屑於世俗的妥協與理性的算計。當面對心愛之人，你會展現出驚人的勇氣，甚至能夠為了這份感情與整個世界的規則對抗。但在理性和獨立性上，你相對脆弱，容易因為情感的劇烈波動而陷入盲目與極端，在風雨來臨時容易自我毀滅。</p>
+              </div>
+
+              <div class="detail-section">
+                <h4>性格優勢</h4>
+                <div class="list-tags" id="result-strengths">
+                  <span class="tag-badge">熱烈無私的愛</span>
+                  <span class="tag-badge">無比堅定的勇氣</span>
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <h4>性格缺點</h4>
+                <div class="list-tags" id="result-weaknesses">
+                  <span class="tag-badge">容易衝動行事</span>
+                  <span class="tag-badge">缺乏理性防線</span>
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <h4>最適合的戀愛方式</h4>
+                <p id="result-best-style">尋找一個懂你熱烈、能與你共舞於靈魂之巔，並在關鍵時刻拉住你的人。</p>
+              </div>
+
+              <div class="detail-section">
+                <h4>黃金配對角色</h4>
+                <div class="list-tags" id="result-compatible-roles">
+                  <!-- 配對標籤 -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 額外功能與按鈕區 -->
+        <div class="result-actions">
+          <button class="btn-gold" id="btn-download-pdf" style="margin: 0;">收藏愛情劇本 (PDF)</button>
+          <button class="btn-gold" id="btn-show-share" style="margin: 0;">分享結果卡片</button>
+          <button class="btn-gold" id="btn-show-leaderboard" style="margin: 0;">戀愛戲劇排行榜</button>
+          <button class="btn-gold" id="btn-restart" style="margin: 0; border-color: var(--dusty-rose);">重啟角色旅程</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 10: 戀愛排行榜頁 -->
+    <section id="page-leaderboard" class="page">
+      <div class="book-wrapper">
+        <div class="corner-decor corner-top-left"></div>
+        <div class="corner-decor corner-top-right"></div>
+        <div class="corner-decor corner-bottom-left"></div>
+        <div class="corner-decor corner-bottom-right"></div>
+
+        <h2 class="gold-title">戀愛戲劇排行榜</h2>
+        <p class="subtitle">看看有多少人與你一樣，在命運的舞台上扮演著相同的經典角色。</p>
+
+        <div class="leaderboard-container">
+          <div class="leaderboard-title">🎭 全球戲劇主角測出百分比</div>
+          <div id="leaderboard-list">
+            <!-- JavaScript 將動態生成排行榜數據 -->
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px;">
+          <button class="btn-gold" id="btn-back-to-result" style="margin: 0;">返回結果頁</button>
+          <button class="btn-gold" id="btn-leaderboard-restart" style="margin: 0; border-color: var(--dusty-rose);">重新測驗</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 分享海報預覽模態框 -->
+  <div class="modal-overlay" id="share-modal">
+    <div class="modal-content">
+      <span class="modal-close" id="btn-close-share">&times;</span>
+      <h3 class="gold-title" style="font-size: 1.4rem; margin-bottom: 5px;">專屬戀愛卡片已生成</h3>
+      <p class="modal-instruction">長按圖片即可儲存並分享到 Instagram, Threads 或 Facebook</p>
+      <!-- Canvas 的渲染預覽圖像 -->
+      <img src="" class="share-canvas-preview" id="share-image-preview" alt="戀愛劇本卡片">
+      <button class="btn-gold" id="btn-download-image" style="margin-top: 10px;">下載此圖片</button>
+    </div>
+  </div>
+
+  <!-- 引用資料與主要指令稿 -->
+  <script src="questions.js"></script>
+  <script src="results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
